@@ -45,9 +45,16 @@ export default function ResumePage() {
                           {job.company} · {job.location}
                         </p>
                       </div>
-                      <span className="text-sm text-gray-400 whitespace-nowrap">
-                        {job.period}
-                      </span>
+                      <div className="flex flex-col sm:items-end gap-1.5">
+                        <span className="text-sm text-gray-400 whitespace-nowrap">
+                          {job.period}
+                        </span>
+                        {job.type && (
+                          <span className="inline-flex w-fit rounded-full border border-gray-700 bg-gray-800/60 px-2.5 py-0.5 font-[family-name:var(--font-mono)] text-[10px] uppercase tracking-wider text-gray-400 whitespace-nowrap">
+                            {job.type}
+                          </span>
+                        )}
+                      </div>
                     </div>
                     <ul className="space-y-2">
                       {job.highlights.map((item, highlightIndex) => (

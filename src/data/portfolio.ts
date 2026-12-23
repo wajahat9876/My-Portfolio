@@ -7,6 +7,8 @@ export type Project = {
   screenshot?: string;
   github?: string;
   demo?: string;
+  /** Which homepage section the project belongs to. */
+  kind?: "app" | "web" | "game";
   /** Frame used to present the screenshot: browser chrome vs. phone body. */
   frame?: "browser" | "phone";
   /** Address shown in the mock browser bar. */
@@ -92,16 +94,52 @@ export const skillCategories = [
     ],
   },
   {
-    title: "Testing & QA (SQA)",
+    title: "Quality Assurance (SQA)",
     skills: [
       "Manual QA",
+      "Test Planning & Strategy",
       "Test Case Design",
       "Regression Testing",
-      "Jest",
-      "React Testing Library",
+      "Functional Testing",
+      "Smoke & Sanity Testing",
+      "Exploratory Testing",
       "API Testing (Postman)",
       "Cross-Device Testing",
+      "Cross-Browser Testing",
       "Bug Reporting & Triage",
+      "Defect Lifecycle Management",
+      "Agile / Scrum QA",
+      "JIRA",
+      "Monday.com",
+    ],
+  },
+  {
+    title: "Test Automation",
+    skills: [
+      "Playwright",
+      "End-to-End Testing",
+      "Argent AI",
+      "Mobile Test Automation",
+      "Jest",
+      "React Testing Library",
+      "Postman / Newman",
+      "CI Test Pipelines",
+      "Visual Regression Testing",
+    ],
+  },
+  {
+    title: "AI Quality Engineering",
+    skills: [
+      "Testing AI-Driven Features",
+      "Claude",
+      "Argent AI",
+      "LLM Output Validation",
+      "Prompt Testing & Red-Teaming",
+      "Non-Deterministic Test Design",
+      "AI-Assisted Test Generation",
+      "Model Behaviour Regression",
+      "Hallucination & Bias Checks",
+      "Evaluation Criteria Design",
     ],
   },
   {
@@ -146,42 +184,132 @@ export const skillCategories = [
 
 export const experience = [
   {
-    role: "Mobile App Engineer",
+    role: "Web & Mobile App Engineer",
     company: "Anemoia Pvt Ltd",
-    location: "Wah Cantt, Pakistan",
+    location: "Wah Cantt, Pakistan (Remote)",
+    type: "Contract · Remote",
     period: "Feb 2023 – Present",
     highlights: [
-      "Led development of 5+ scalable React Native apps, achieving 30% faster load times with Hermes and Flipper optimizations.",
-      "Built responsive React websites and dashboards for fintech products with modern UI, routing, and API integrations.",
-      "Implemented JWT & biometric authentication, enhancing security and reducing login failures by 25%.",
-      "Built reusable UI components with TypeScript and Styled Components, reducing duplicate code by 40%.",
-      "Integrated Supabase, Firebase, and REST APIs for seamless real-time data synchronization.",
-      "Conducted code reviews, debugging, and mentoring, resulting in a 20% reduction in production bugs.",
-      "Collaborated with remote teams across multiple time zones for consistent feature delivery.",
+      "Web: build React and Next.js websites and admin dashboards for users, KYC, moderation and subscriptions.",
+      "App: led development of 6 production React Native apps shipped to the App Store and Play Store.",
+      "Integrate Node.js, Express and Supabase REST APIs with Redux Toolkit; optimisation cut load times by ~30%.",
+      "Implemented JWT, OTP and biometric authentication with secure token storage — login failures down 25%.",
+      "Built reusable TypeScript component libraries shared across web and mobile, reducing duplicate UI code by 40%.",
+      "Own CI/CD, Vercel deploys, EAS builds, TestFlight and OTA releases — production bugs down 20%.",
+    ],
+  },
+  {
+    role: "Senior SQA AI Engineer",
+    company: "TenTwenty Digital Services",
+    location: "Islamabad, Pakistan",
+    type: "Full-time · Onsite",
+    period: "Nov 2026 – Dec 2026",
+    highlights: [
+      "Senior SQA role in the Islamabad office: test planning, Playwright automation and AI-assisted test design for client web and mobile products.",
+      "Built end-to-end Playwright suites for client web products, and used Argent for mobile test flows.",
+      "Used Claude and Cursor to generate and triage test cases, speeding up coverage without lowering the bar on quality.",
+      "Ran API and cross-device testing, tracking defects through to resolution in JIRA and Monday.com.",
     ],
   },
   {
     role: "Associate App Engineer",
     company: "Spire Host SMC-Private",
     location: "Islamabad, Pakistan",
+    type: "Full-time · Onsite",
     period: "Dec 2021 – Feb 2023",
     highlights: [
-      "Assisted in development and deployment of mobile apps and React web interfaces, contributing to UI enhancements and API integrations.",
+      "Built UI features and REST API integrations for client web and mobile (iOS / Android) products.",
       "Gained expertise in state management, debugging, and CI/CD workflows.",
-      "Collaborated on troubleshooting and performance optimizations, improving responsiveness by 15%.",
+      "Debugged state and rendering issues; performance work improved app responsiveness by 15%.",
     ],
   },
 ];
 
-/** Mobile apps — anything presented in a phone frame. */
-export const appProjects = () => projects.filter((p) => p.frame === "phone");
+/** Client mobile apps. */
+export const appProjects = () => projects.filter((p) => p.kind === "app");
 
-/** Web projects — anything presented in browser chrome. */
-export const webProjects = () => projects.filter((p) => p.frame !== "phone");
+/** Client websites and dashboards. */
+export const webProjects = () => projects.filter((p) => p.kind === "web");
+
+/** Games — personal builds, web and mobile alike. */
+export const gameProjects = () => projects.filter((p) => p.kind === "game");
 
 export const projects: Project[] = [
   {
+    id: "sunset-rush",
+    kind: "game",
+    name: "Sunset Rush",
+    category: "Web Game",
+    stack: ["HTML5 Canvas", "JavaScript", "Web Audio", "Vercel"],
+    highlights: [
+      "Retro synthwave endless racer — dodge traffic down a neon highway and pass close for a bonus.",
+      "Runs in the browser on desktop and mobile, with a pick-your-colour car and a saved best score.",
+    ],
+    screenshot: "/projects/screenshots/sunset-rush.jpg",
+    frame: "browser",
+    domain: "sunset-rush-qk.vercel.app",
+    demo: "https://sunset-rush-qk.vercel.app",
+    accent: "from-fuchsia-500/25 via-purple-600/10 to-transparent",
+    overview:
+      "An endless arcade racer built for the browser. The road, horizon and traffic are drawn frame by frame on an HTML5 canvas, with a synthwave sunset backdrop that scrolls as speed builds. Players pick a car colour, then score by surviving and by passing other cars closely enough to earn a near-miss bonus.",
+    contributions: [
+      "Wrote the game loop, pseudo-3D road projection and collision detection in plain JavaScript on a canvas.",
+      "Built the near-miss bonus system that rewards passing traffic closely instead of simply avoiding it.",
+      "Added car colour selection and persistent best-score tracking in the browser.",
+      "Tuned controls for both keyboard and touch, and deployed to Vercel.",
+    ],
+  },
+  {
+    id: "glow-jelly",
+    kind: "game",
+    name: "Glow Jelly",
+    category: "Web Game",
+    stack: ["HTML5 Canvas", "JavaScript", "Web Audio", "Vercel"],
+    highlights: [
+      "Underwater one-tap diver — guide a glowing jellyfish down to collect pearls while avoiding urchins.",
+      "Soft particle lighting and layered parallax water, running entirely on canvas.",
+    ],
+    screenshot: "/projects/screenshots/glow-jelly.jpg",
+    frame: "browser",
+    domain: "glow-jelly-qk.vercel.app",
+    demo: "https://glow-jelly-qk.vercel.app",
+    accent: "from-cyan-500/25 via-blue-600/10 to-transparent",
+    overview:
+      "A calm one-tap arcade game set underwater. Tapping pushes the jellyfish down through drifting light shafts and seaweed; releasing lets it float back up. The player collects pearls for score while avoiding urchins, with the difficulty rising as the dive gets deeper.",
+    contributions: [
+      "Built the buoyancy-style movement so a single tap controls the whole dive.",
+      "Implemented pearl pickups, urchin hazards and progressive difficulty scaling with depth.",
+      "Drew the glow, particle trails and parallax water layers on canvas for the underwater look.",
+      "Deployed to Vercel as a static, install-free web game.",
+    ],
+  },
+  {
+    id: "bank-shot",
+    kind: "game",
+    name: "Bank Shot",
+    category: "Web Game",
+    stack: ["HTML5 Canvas", "JavaScript", "Physics", "Vercel"],
+    highlights: [
+      "Aim-and-shoot arcade puzzler — take down drones, where shots banked off walls score triple.",
+      "Portrait-first layout, so it plays the same on a phone as in a desktop browser.",
+    ],
+    screenshot: "/projects/screenshots/bank-shot.jpg",
+    frame: "browser",
+    domain: "bank-shot-qk.vercel.app",
+    demo: "https://bank-shot-qk.vercel.app",
+    accent: "from-amber-500/25 via-orange-600/10 to-transparent",
+    overview:
+      "A precision shooting game played in a tall portrait arena. The player aims and holds to charge a shot at moving drones; a direct hit scores, but a shot bounced off a wall first scores triple, so the interesting play is always the harder angle.",
+    contributions: [
+      "Implemented aim-and-hold charging with trajectory preview and wall-bounce reflection.",
+      "Built the scoring rule that pays triple for banked shots, which drives how the game is played.",
+      "Added drone spawning and movement patterns that ramp up over a run.",
+      "Designed a portrait-first canvas layout so phone and desktop play identically.",
+    ],
+  },
+  {
     id: "ecc",
+    kind: "web",
     name: "Easy Cash Card (ECC)",
     category: "Fintech Website",
     stack: [
@@ -202,6 +330,7 @@ export const projects: Project[] = [
   },
   {
     id: "easy-e-money",
+    kind: "app",
     name: "Easy E Money",
     category: "Fintech App",
     stack: [
@@ -222,6 +351,7 @@ export const projects: Project[] = [
   },
   {
     id: "lava-e-remit",
+    kind: "web",
     name: "Lava e Remit",
     category: "Fintech Website",
     stack: [
@@ -242,6 +372,7 @@ export const projects: Project[] = [
   },
   {
     id: "muslim-hearts",
+    kind: "app",
     name: "Muslim Hearts",
     category: "Dating App",
     stack: [
@@ -271,6 +402,7 @@ export const projects: Project[] = [
   },
   {
     id: "onetrionix",
+    kind: "app",
     name: "OneTronix",
     category: "Solar Energy App",
     stack: [
@@ -291,6 +423,7 @@ export const projects: Project[] = [
   },
   {
     id: "flappy-bird",
+    kind: "game",
     name: "Flappy Bird",
     category: "Game App",
     stack: ["React Native", "Expo", "TypeScript", "Reanimated", "Gesture Handler"],

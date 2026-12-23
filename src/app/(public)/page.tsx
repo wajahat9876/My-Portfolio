@@ -9,6 +9,7 @@ import { Marquee } from "@/components/ui/marquee";
 import { RevealText } from "@/components/ui/reveal-text";
 import {
   appProjects,
+  gameProjects,
   personalInfo,
   stats,
   webProjects,
@@ -121,6 +122,13 @@ export default function HomePage() {
           eyebrow="Web"
           title="Websites"
           items={webProjects()}
+        />
+
+        <ProjectSection
+          id="games"
+          eyebrow="Playable"
+          title="Games"
+          items={gameProjects()}
         />
 
         <section className="space-y-6">
