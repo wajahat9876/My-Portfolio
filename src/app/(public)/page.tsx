@@ -2,7 +2,6 @@
 
 import { Hero } from "@/components/home/Hero";
 import { AnimatedProjectCard } from "@/components/projects/ProjectCard";
-import { Card, CardContent } from "@/components/ui/card";
 import { CountUp } from "@/components/ui/count-up";
 import { FadeIn } from "@/components/ui/fade-in";
 import { Marquee } from "@/components/ui/marquee";
@@ -15,7 +14,7 @@ import {
   webProjects,
   type Project,
 } from "@/data/portfolio";
-import { hoverLift, springTransition, staggerContainer, staggerItem } from "@/lib/animations";
+import { staggerContainer, staggerItem } from "@/lib/animations";
 import * as motion from "framer-motion/client";
 import { Github, Linkedin, Mail, Smartphone } from "lucide-react";
 
@@ -49,16 +48,16 @@ function ProjectSection({
   items: Project[];
 }) {
   return (
-    <section id={id} className="scroll-mt-24 space-y-6">
+    <section id={id} className="scroll-mt-28 space-y-8">
       <FadeIn>
-        <div className="flex items-end justify-between border-b border-white/10 pb-6">
-          <h2 className="font-black uppercase leading-[0.9] tracking-[-0.02em] text-[clamp(2rem,6vw,4.5rem)]">
-            <span className="block font-[family-name:var(--font-mono)] text-xs font-normal tracking-[0.3em] text-gray-500">
+        <div className="flex items-end justify-between border-b border-line pb-5">
+          <h2 className="text-4xl font-bold leading-tight tracking-[-0.03em] sm:text-5xl">
+            <span className="mb-1 block text-base font-medium tracking-normal text-brand">
               {eyebrow}
             </span>
             <RevealText text={title} />
           </h2>
-          <span className="font-[family-name:var(--font-mono)] text-xs text-gray-600">
+          <span className="pb-1 text-base tabular-nums text-muted">
             {String(items.length).padStart(2, "0")}
           </span>
         </div>
@@ -80,32 +79,31 @@ function ProjectSection({
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen text-white">
+    <div className="min-h-screen">
       <Hero />
 
       <Marquee items={marqueeItems} />
 
-      <div className="max-w-6xl mx-auto space-y-24 px-6 py-24">
+      <div className="px-6 py-24">
+        <div className="mx-auto max-w-6xl space-y-24">
         <motion.section
-          className="grid grid-cols-2 sm:grid-cols-4 gap-4"
+          className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4"
           variants={staggerContainer}
           initial="initial"
           whileInView="animate"
           viewport={{ once: true, amount: 0.3 }}
         >
           {stats.map((stat) => (
-            <motion.div key={stat.label} variants={staggerItem}>
-              <motion.div whileHover={hoverLift} transition={springTransition}>
-                <Card className="text-center hover:border-[#FFD700]/40 transition-colors duration-300">
-                  <CardContent className="p-5 space-y-1">
-                    <CountUp
-                      value={stat.value}
-                      className="text-3xl font-bold text-[#FFD700] block"
-                    />
-                    <p className="text-sm text-gray-400">{stat.label}</p>
-                  </CardContent>
-                </Card>
-              </motion.div>
+            <motion.div
+              key={stat.label}
+              variants={staggerItem}
+              className="border-l-2 border-brand pl-5"
+            >
+              <CountUp
+                value={stat.value}
+                className="block origin-left text-4xl font-bold tracking-[-0.03em] tabular-nums sm:text-5xl"
+              />
+              <p className="mt-1 text-muted">{stat.label}</p>
             </motion.div>
           ))}
         </motion.section>
@@ -131,10 +129,10 @@ export default function HomePage() {
           items={gameProjects()}
         />
 
-        <section className="space-y-6">
+        <section className="space-y-8 rounded-3xl bg-pine p-5 text-white sm:p-12">
           <FadeIn>
-            <h2 className="border-b border-white/10 pb-6 font-black uppercase leading-[0.9] tracking-[-0.02em] text-[clamp(2rem,6vw,4.5rem)]">
-              <span className="block font-[family-name:var(--font-mono)] text-xs font-normal tracking-[0.3em] text-gray-500">
+            <h2 className="text-4xl font-bold leading-tight tracking-[-0.03em] sm:text-5xl">
+              <span className="mb-1 block text-base font-medium tracking-normal text-pine-muted">
                 Start a conversation
               </span>
               <RevealText text="Let's work together" />
@@ -171,28 +169,21 @@ export default function HomePage() {
               },
             ].map(({ href, icon: Icon, label, delay, external }) => (
               <FadeIn key={label} delay={delay}>
-                <motion.a
+                <a
                   href={href}
                   {...(external
                     ? { target: "_blank", rel: "noopener noreferrer" }
                     : {})}
-                  className="flex items-center gap-3 p-4 rounded-lg border border-gray-700 bg-gray-900 hover:border-[#FFD700]/40 transition-colors"
-                  whileHover={{ scale: 1.02, x: 4 }}
-                  whileTap={{ scale: 0.98 }}
-                  transition={springTransition}
+                  className="group flex items-center gap-3 rounded-xl border border-white/20 p-4 font-medium transition-colors hover:border-lilac hover:bg-lilac hover:text-ink"
                 >
-                  <motion.span
-                    whileHover={{ rotate: [0, -10, 10, 0] }}
-                    transition={{ duration: 0.4 }}
-                  >
-                    <Icon className="w-5 h-5 text-[#FFD700]" />
-                  </motion.span>
-                  <span className="text-gray-300">{label}</span>
-                </motion.a>
+                  <Icon className="h-5 w-5 shrink-0 text-lilac transition-colors group-hover:text-ink" />
+                  <span className="min-w-0 break-words text-sm lg:text-base">{label}</span>
+                </a>
               </FadeIn>
             ))}
           </div>
         </section>
+        </div>
       </div>
     </div>
   );

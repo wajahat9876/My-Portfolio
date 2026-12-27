@@ -16,21 +16,21 @@ export function ProjectDetail({ project }: { project: Project }) {
   const gallery = project.gallery ?? [];
 
   return (
-    <div className="min-h-screen px-6 pb-24 pt-28 text-white">
-      <div className="mx-auto w-full max-w-5xl">
+    <div className="min-h-screen px-6 pb-24 pt-12">
+      <div className="mx-auto w-full max-w-6xl">
         <Link
           href={project.frame === "phone" ? "/#apps" : "/#web"}
-          className="inline-flex items-center gap-2 font-[family-name:var(--font-mono)] text-xs uppercase tracking-[0.2em] text-gray-500 transition-colors hover:text-[#FFD700]"
+          className="inline-flex items-center gap-2 font-medium text-muted transition-colors hover:text-brand"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           All projects
         </Link>
 
-        <header className="mt-8 border-b border-white/10 pb-10">
-          <p className="font-[family-name:var(--font-mono)] text-xs uppercase tracking-[0.3em] text-[#FFD700]">
+        <header className="mt-8 pb-2">
+          <p className="text-lg font-medium text-brand">
             {project.category}
           </p>
-          <h1 className="mt-3 font-black uppercase leading-[0.9] tracking-[-0.02em] text-[clamp(2.25rem,7vw,5rem)]">
+          <h1 className="mt-1 text-[clamp(2.75rem,7vw,5rem)] font-bold leading-none tracking-[-0.04em]">
             <RevealText text={project.name} />
           </h1>
 
@@ -38,7 +38,7 @@ export function ProjectDetail({ project }: { project: Project }) {
             {project.stack.map((tech) => (
               <span
                 key={tech}
-                className="rounded-full border border-white/10 bg-white/5 px-3 py-1 font-[family-name:var(--font-mono)] text-xs text-gray-300"
+                className="rounded-lg border border-line bg-surface px-3 py-1 text-sm font-medium"
               >
                 {tech}
               </span>
@@ -53,7 +53,7 @@ export function ProjectDetail({ project }: { project: Project }) {
                     href={project.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border border-[#FFD700]/40 px-6 py-3 text-sm uppercase tracking-widest text-[#FFD700] transition-colors hover:bg-[#FFD700] hover:text-black"
+                    className="inline-flex items-center gap-2 rounded-xl bg-brand px-6 py-3 font-semibold text-white transition-colors hover:bg-pine"
                   >
                     <Github className="h-4 w-4" />
                     View code
@@ -66,7 +66,7 @@ export function ProjectDetail({ project }: { project: Project }) {
                     href={project.demo}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-3 text-sm uppercase tracking-widest text-gray-200 transition-colors hover:border-[#FFD700]/50 hover:text-[#FFD700]"
+                    className="inline-flex items-center gap-2 rounded-xl border border-brand px-6 py-3 font-semibold text-brand transition-colors hover:bg-brand hover:text-white"
                   >
                     <ExternalLink className="h-4 w-4" />
                     Live demo
@@ -79,36 +79,23 @@ export function ProjectDetail({ project }: { project: Project }) {
 
         {/* Hero shot — shown whole, never cropped */}
         <motion.div
-          className="relative mt-12 h-[420px] overflow-hidden rounded-xl border border-white/10 bg-gray-950 sm:h-[520px]"
+          className="relative mt-12 h-[420px] overflow-hidden rounded-3xl border border-line bg-surface sm:h-[560px]"
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={smoothTransition}
         >
           {project.screenshot && (
             <>
-              {/* Soft backdrop from a 24px-wide copy of the shot. Upscaling a
-                  tiny image reads as a blur without paying for a blur filter,
-                  which is what made scrolling stutter. */}
-              <Image
-                src={project.screenshot}
-                alt=""
-                aria-hidden
-                fill
-                quality={10}
-                className="scale-110 object-cover"
-                sizes="24px"
-              />
               <div
                 className={`absolute inset-0 bg-gradient-to-br ${
-                  project.accent ?? "from-[#FFD700]/15 to-transparent"
+                  project.accent ?? "from-brand/15 to-transparent"
                 }`}
               />
-              <div className="absolute inset-0 bg-black/50" />
               <Image
                 src={project.screenshot}
                 alt={`${project.name} preview`}
                 fill
-                className="object-contain p-6"
+                className="object-contain p-6 drop-shadow-xl sm:p-10"
                 sizes="(max-width: 640px) 100vw, 900px"
                 priority
               />
@@ -117,7 +104,7 @@ export function ProjectDetail({ project }: { project: Project }) {
         </motion.div>
 
         <Section title="Overview">
-          <p className="max-w-3xl leading-relaxed text-gray-400">
+          <p className="max-w-3xl text-lg leading-relaxed text-muted">
             {project.overview ?? project.highlights.join(" ")}
           </p>
         </Section>
@@ -128,13 +115,13 @@ export function ProjectDetail({ project }: { project: Project }) {
               {project.contributions.map((item, i) => (
                 <motion.li
                   key={item}
-                  className="flex gap-3 leading-relaxed text-gray-300"
+                  className="flex gap-3 text-lg leading-relaxed text-muted"
                   initial={{ opacity: 0, x: -8 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ ...smoothTransition, delay: i * 0.05 }}
                 >
-                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#FFD700]" />
+                  <span className="mt-3 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
                   <span>{item}</span>
                 </motion.li>
               ))}
@@ -145,7 +132,7 @@ export function ProjectDetail({ project }: { project: Project }) {
         {project.video && (
           <Section title="Demo">
             <video
-              className="w-full max-w-sm rounded-xl border border-white/10 bg-black"
+              className="w-full max-w-sm rounded-2xl border border-line bg-ink"
               src={project.video.src}
               poster={project.video.poster}
               controls
@@ -161,7 +148,7 @@ export function ProjectDetail({ project }: { project: Project }) {
               {gallery.map((src, i) => (
                 <div
                   key={src}
-                  className="relative aspect-[9/19] overflow-hidden rounded-lg border border-white/10 bg-gray-950"
+                  className="relative aspect-[9/19] overflow-hidden rounded-2xl border border-line bg-surface"
                 >
                   <Image
                     src={src}
@@ -178,10 +165,10 @@ export function ProjectDetail({ project }: { project: Project }) {
               {Array.from({ length: PLACEHOLDER_COUNT }).map((_, i) => (
                 <div
                   key={i}
-                  className="flex aspect-[9/19] flex-col items-center justify-center gap-3 rounded-lg border border-dashed border-white/15 bg-white/[0.02] text-gray-600"
+                  className="flex aspect-[9/19] flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-muted/40 text-muted"
                 >
                   <ImageIcon className="h-6 w-6" />
-                  <span className="px-3 text-center font-[family-name:var(--font-mono)] text-[10px] uppercase tracking-widest">
+                  <span className="px-3 text-center text-sm">
                     Screenshot
                     <br />
                     coming soon
@@ -205,7 +192,7 @@ function Section({
 }) {
   return (
     <section className="mt-16">
-      <h2 className="mb-6 border-b border-white/10 pb-3 font-[family-name:var(--font-mono)] text-xs uppercase tracking-[0.3em] text-gray-500">
+      <h2 className="mb-6 border-b border-line pb-3 text-3xl font-semibold">
         {title}
       </h2>
       {children}

@@ -50,7 +50,6 @@ export const smoothTransition = {
 
 export const hoverLift = {
   y: -4,
-  scale: 1.02,
   transition: springTransition,
 };
 

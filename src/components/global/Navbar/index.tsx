@@ -20,20 +20,18 @@ export default function NavBar() {
     <motion.nav
       // No backdrop-blur: on a sticky bar it re-blurs the page behind it every
       // scroll frame, and at 96% opacity you cannot see it anyway.
-      className="sticky top-0 z-50 bg-[#111]/[0.96] border-b border-gray-800 shadow-lg"
+      className="sticky top-0 z-50 border-b px-6 border-line bg-paper/[0.97]"
       initial={{ y: -80, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
     >
-      <div className="max-w-5xl mx-auto px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <motion.div whileHover={{ scale: 1.05 }} transition={springTransition}>
-          <Link
+      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 py-4 sm:flex-row">
+        <Link
             href="/"
-            className="text-white text-2xl font-bold hover:text-[#FFD700] transition-colors"
+            className="text-2xl font-bold tracking-[-0.03em] transition-colors hover:text-brand"
           >
             {personalInfo.name.split(" ")[0]}
-          </Link>
-        </motion.div>
+        </Link>
 
         <div className="flex items-center gap-6 flex-wrap justify-center">
           <ul className="flex gap-8 list-none m-0 p-0">
@@ -43,8 +41,8 @@ export default function NavBar() {
                 <li key={item.label} className="relative">
                   <Link
                     href={item.href}
-                    className={`text-base font-medium transition-colors duration-300 ${
-                      isActive ? "text-[#FFD700]" : "text-white hover:text-[#FFD700]"
+                    className={`font-medium transition-colors ${
+                      isActive ? "text-brand" : "hover:text-brand"
                     }`}
                   >
                     {item.label}
@@ -52,7 +50,7 @@ export default function NavBar() {
                   {isActive && (
                     <motion.span
                       layoutId="nav-underline"
-                      className="absolute -bottom-1 left-0 right-0 h-0.5 bg-[#FFD700] rounded-full"
+                      className="absolute -bottom-1 left-0 right-0 h-0.5 bg-brand rounded-full"
                       transition={springTransition}
                     />
                   )}
@@ -61,31 +59,25 @@ export default function NavBar() {
             })}
           </ul>
 
-          <div className="flex items-center gap-3">
-            <motion.a
+          <div className="flex items-center gap-5">
+            <a
               href={personalInfo.github}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub profile"
-              className="text-white hover:text-[#FFD700] transition-colors"
-              whileHover={{ scale: 1.2, rotate: -8 }}
-              whileTap={{ scale: 0.9 }}
-              transition={springTransition}
+              className="-m-2 p-2 transition-colors hover:text-brand"
             >
               <Github className="w-5 h-5" />
-            </motion.a>
-            <motion.a
+            </a>
+            <a
               href={personalInfo.linkedin}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn profile"
-              className="text-white hover:text-[#FFD700] transition-colors"
-              whileHover={{ scale: 1.2, rotate: 8 }}
-              whileTap={{ scale: 0.9 }}
-              transition={springTransition}
+              className="-m-2 p-2 transition-colors hover:text-brand"
             >
               <Linkedin className="w-5 h-5" />
-            </motion.a>
+            </a>
           </div>
         </div>
       </div>

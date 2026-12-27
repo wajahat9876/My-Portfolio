@@ -8,7 +8,7 @@ const maskVariants: Variants = {
 };
 
 const wordVariants: Variants = {
-  hidden: { y: "110%" },
+  hidden: { y: "130%" },
   visible: (i: number) => ({
     y: "0%",
     transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1], delay: i },
@@ -46,7 +46,7 @@ export function RevealText({
       {words.map((word, i) => (
         <span
           key={`${word}-${i}`}
-          className="inline-block overflow-hidden align-bottom"
+          className="-mb-[0.15em] inline-block overflow-hidden pb-[0.15em] align-bottom"
         >
           <motion.span
             className="inline-block"

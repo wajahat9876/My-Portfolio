@@ -13,10 +13,10 @@ export function Marquee({
   reverse?: boolean;
 }) {
   return (
-    <div className="relative w-full overflow-hidden border-y border-white/10 bg-white/[0.02] py-4">
+    <div className="relative w-full overflow-hidden border-b border-line py-5">
       {/* Fade the strip into the page background at both edges */}
-      <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-gradient-to-r from-black to-transparent" />
-      <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l from-black to-transparent" />
+      <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-gradient-to-r from-paper to-transparent" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l from-paper to-transparent" />
 
       <div
         className="marquee-track flex w-max gap-10 whitespace-nowrap"
@@ -30,10 +30,10 @@ export function Marquee({
             {items.map((item) => (
               <span
                 key={`${copy}-${item}`}
-                className="font-[family-name:var(--font-mono)] text-sm uppercase tracking-widest text-gray-500"
+                className="text-lg font-medium text-muted"
               >
                 {item}
-                <span className="ml-10 text-[#FFD700]">◆</span>
+                <span className="ml-10 text-brand">◆</span>
               </span>
             ))}
           </div>

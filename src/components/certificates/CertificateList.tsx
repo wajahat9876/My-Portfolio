@@ -9,8 +9,8 @@ export function CertificateList() {
   return (
     <section className="space-y-6">
       <FadeIn>
-        <h2 className="flex items-center gap-2 text-2xl font-semibold">
-          <Award className="h-6 w-6 text-[#FFD700]" />
+        <h2 className="flex items-center gap-2 text-3xl font-semibold">
+          <Award className="h-6 w-6 text-brand" />
           Certifications
         </h2>
       </FadeIn>
@@ -18,13 +18,13 @@ export function CertificateList() {
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         {certificates.map((cert, i) => (
           <FadeIn key={cert.credentialId} delay={0.06 * i}>
-            <article className="group h-full overflow-hidden rounded-lg border border-gray-700 bg-gray-900 transition-colors duration-300 hover:border-[#FFD700]/40">
+            <article className="group h-full overflow-hidden rounded-2xl border border-line bg-surface transition-colors duration-300 hover:border-brand">
               <a
                 href={cert.pdf}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`Open ${cert.title} certificate (PDF)`}
-                className="relative block aspect-[842/595] overflow-hidden border-b border-gray-800 bg-white"
+                className="relative block aspect-[842/595] overflow-hidden border-b border-line bg-white"
               >
                 <Image
                   src={cert.image}
@@ -35,23 +35,23 @@ export function CertificateList() {
                 />
               </a>
 
-              <div className="space-y-3 p-5">
+              <div className="space-y-3 p-6">
                 <div>
-                  <h3 className="text-lg font-semibold text-white">{cert.title}</h3>
-                  <p className="text-sm text-[#FFD700]">{cert.issuer}</p>
-                  <p className="mt-1 text-sm text-gray-500">Issued {cert.date}</p>
+                  <h3 className="text-xl font-semibold">{cert.title}</h3>
+                  <p className="font-medium text-brand">{cert.issuer}</p>
+                  <p className="mt-1 text-sm text-muted">Issued {cert.date}</p>
                 </div>
 
-                <p className="break-all font-[family-name:var(--font-mono)] text-xs text-gray-600">
+                <p className="break-all text-sm tabular-nums text-muted">
                   ID: {cert.credentialId}
                 </p>
 
-                <div className="flex flex-wrap gap-4 pt-1 text-sm">
+                <div className="flex flex-wrap gap-4 pt-1 font-medium">
                   <a
                     href={cert.pdf}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-gray-300 hover:text-[#FFD700]"
+                    className="inline-flex items-center gap-1.5 underline-offset-4 hover:text-brand hover:underline"
                   >
                     <FileText className="h-4 w-4" />
                     View certificate
@@ -61,7 +61,7 @@ export function CertificateList() {
                       href={cert.verifyUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-[#FFD700] hover:underline"
+                      className="inline-flex items-center gap-1.5 text-brand underline-offset-4 hover:underline"
                     >
                       <BadgeCheck className="h-4 w-4" />
                       Verify

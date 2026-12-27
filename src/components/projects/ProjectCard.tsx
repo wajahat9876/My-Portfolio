@@ -26,7 +26,7 @@ export function ProjectCard({
 
   return (
     <Card
-      className={`relative h-full overflow-hidden hover:border-[#FFD700]/40 hover:shadow-[0_0_40px_-12px_rgba(255,215,0,0.35)] transition-all duration-300 group ${
+      className={`relative h-full overflow-hidden hover:border-brand hover:shadow-[0_18px_40px_-20px_rgba(15,59,49,0.45)] transition-all duration-300 group ${
         isPhone ? "flex items-stretch min-h-[320px]" : ""
       }`}
     >
@@ -57,37 +57,37 @@ export function ProjectCard({
         <div>
           <div className="flex items-center gap-3">
             {index !== undefined && (
-              <span className="font-[family-name:var(--font-mono)] text-xs text-gray-600">
+              <span className="text-sm tabular-nums text-muted">
                 {String(index + 1).padStart(2, "0")}
               </span>
             )}
-            <span className="text-xs text-[#FFD700] uppercase tracking-wide">
+            <span className="text-sm font-medium text-brand">
               {project.category}
             </span>
-            <span className="h-px flex-1 bg-white/10" />
+            <span className="h-px flex-1 bg-line" />
           </div>
-          <h3 className="text-xl font-bold mt-1 group-hover:text-[#FFD700] transition-colors duration-300">
+          <h3 className="mt-1 text-2xl font-bold group-hover:text-brand transition-colors duration-300">
             {project.name}
           </h3>
           {variant === "detailed" && (
-            <p className="text-sm text-gray-400 mt-1">{project.stack.join(" · ")}</p>
+            <p className="mt-1 text-sm text-muted">{project.stack.join(" · ")}</p>
           )}
         </div>
 
         {variant === "compact" ? (
-          <p className="text-gray-400 text-sm leading-relaxed">{project.highlights[0]}</p>
+          <p className="leading-relaxed text-muted">{project.highlights[0]}</p>
         ) : (
           <ul className="space-y-2">
             {project.highlights.map((item, i) => (
               <motion.li
                 key={item}
-                className="text-gray-300 text-sm leading-relaxed flex gap-2"
+                className="flex gap-3 leading-relaxed text-muted"
                 initial={{ opacity: 0, x: -8 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ ...smoothTransition, delay: 0.03 * i }}
               >
-                <span className="text-[#FFD700] mt-1.5 shrink-0">•</span>
+                <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
                 <span>{item}</span>
               </motion.li>
             ))}
@@ -99,12 +99,11 @@ export function ProjectCard({
             (tech, i) => (
               <motion.span
                 key={tech}
-                className="text-xs px-2 py-1 rounded-full bg-gray-800 text-gray-300"
+                className="rounded-md bg-paper px-2 py-1 text-sm text-ink"
                 initial={{ opacity: 0, scale: 0.8 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ ...springTransition, delay: 0.04 * i }}
-                whileHover={{ scale: 1.1, backgroundColor: "rgba(255, 215, 0, 0.15)" }}
               >
                 {tech}
               </motion.span>
@@ -118,7 +117,7 @@ export function ProjectCard({
                 href={project.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-sm text-[#FFD700] hover:underline"
+                className="inline-flex items-center gap-1.5 font-medium text-brand underline-offset-4 hover:underline"
               >
                 <Github className="w-4 h-4" />
                 View Code
@@ -129,14 +128,14 @@ export function ProjectCard({
                 href={project.demo}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-sm text-gray-300 hover:text-[#FFD700] hover:underline"
+                className="inline-flex items-center gap-1.5 font-medium underline-offset-4 hover:text-brand hover:underline"
               >
                 <ExternalLink className="w-4 h-4" />
                 Live Demo
               </a>
             )}
 
-          <span className="ml-auto inline-flex items-center gap-1 text-sm text-gray-500 transition-colors group-hover:text-[#FFD700]">
+          <span className="ml-auto inline-flex items-center gap-1 font-medium text-muted transition-colors group-hover:text-brand">
             Details
             <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
           </span>
@@ -148,37 +147,35 @@ export function ProjectCard({
 
 /**
  * Phone screenshot shown whole down the left edge of an app card.
- * `object-contain` guarantees the shot is never cropped; the blurred copy
- * behind it absorbs the small letterbox when a source is off-ratio.
+ * Natural aspect ratio, so the shot is never cropped or letterboxed.
  */
 function PhoneColumn({ project }: { project: Project }) {
   if (!project.screenshot) return null;
 
   return (
-    <div className="relative w-[33%] shrink-0 self-stretch overflow-hidden border-r border-white/10 bg-gray-950">
+    <div className="relative w-[33%] max-w-48 shrink-0 self-stretch overflow-hidden border-r border-line bg-paper">
       {/* Accent wash only. A blurred copy of the screenshot used to sit here,
           but the phone leaves barely any slack in this column, so it cost a
           full-size blur filter per card for something you could not see. */}
       <div
         className={`absolute inset-0 bg-gradient-to-br ${
-          project.accent ?? "from-[#FFD700]/15 to-transparent"
+          project.accent ?? "from-brand/15 to-transparent"
         }`}
       />
 
       <motion.div
-        className="relative h-full w-full p-4"
+        className="relative flex h-full w-full items-center p-3 sm:p-4"
         whileHover={{ scale: 1.05 }}
         transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
       >
-        <div className="relative h-full w-full overflow-hidden rounded-xl border border-white/15 shadow-[0_8px_30px_-8px_rgba(0,0,0,0.9)]">
-          <Image
-            src={project.screenshot}
-            alt={`${project.name} app preview`}
-            fill
-            className="object-contain"
-            sizes="(max-width: 640px) 40vw, 200px"
-          />
-        </div>
+        <Image
+          src={project.screenshot}
+          alt={`${project.name} app preview`}
+          width={540}
+          height={1140}
+          className="h-auto w-full rounded-xl shadow-[0_10px_24px_-10px_rgba(15,59,49,0.5)]"
+          sizes="(max-width: 640px) 40vw, 200px"
+        />
       </motion.div>
     </div>
   );

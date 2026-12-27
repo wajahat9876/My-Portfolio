@@ -297,7 +297,7 @@ export const projects: Project[] = [
     frame: "browser",
     domain: "bank-shot-qk.vercel.app",
     demo: "https://bank-shot-qk.vercel.app",
-    accent: "from-amber-500/25 via-orange-600/10 to-transparent",
+    accent: "from-indigo-500/25 via-violet-600/10 to-transparent",
     overview:
       "A precision shooting game played in a tall portrait arena. The player aims and holds to charge a shot at moving drones; a direct hit scores, but a shot bounced off a wall first scores triple, so the interesting play is always the harder angle.",
     contributions: [
@@ -368,7 +368,7 @@ export const projects: Project[] = [
     screenshot: "/projects/screenshots/lava-e-remit.png",
     frame: "browser",
     domain: "lavaeremit.com",
-    accent: "from-orange-500/25 via-amber-600/10 to-transparent",
+    accent: "from-orange-500/25 via-rose-600/10 to-transparent",
   },
   {
     id: "muslim-hearts",

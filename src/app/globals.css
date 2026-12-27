@@ -1,62 +1,50 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* The whole palette lives here — components only use these names. */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-paper: #f2f5f1;
+  --color-surface: #ffffff;
+  --color-ink: #14241f;
+  --color-muted: #4f615a;
+  --color-line: #d3dcd5;
+  --color-brand: #0b6b4f;
+  --color-pine: #0f3b31;
+  --color-pine-muted: #b9cec6;
+  --color-lilac: #d9d0fb;
+  --font-sans: var(--font-display), system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    color-scheme: light;
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-display), system-ui, sans-serif;
-}
-
-/* Outlined display type — Tailwind mangles rgba() inside arbitrary
-   -webkit-text-stroke values, so this lives in plain CSS. */
-.text-outline-gold {
-  -webkit-text-stroke: 1px rgba(255, 215, 0, 0.85);
-  color: transparent;
-}
-
-@media (min-width: 768px) {
-  .text-outline-gold {
-    -webkit-text-stroke-width: 2px;
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
   }
-}
 
-/* Ambient background orbs — transform-only so the compositor handles it. */
-@keyframes orb-drift {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1);
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    letter-spacing: -0.02em;
   }
-  33% {
-    transform: translate3d(30px, -25px, 0) scale(1.08);
-  }
-  66% {
-    transform: translate3d(-20px, 15px, 0) scale(0.95);
-  }
-}
 
-.orb {
-  animation-name: orb-drift;
-  animation-timing-function: ease-in-out;
-  animation-iteration-count: infinite;
-  will-change: transform;
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 3px;
+  }
+
+  .bg-pine :focus-visible {
+    outline-color: var(--color-lilac);
+  }
+
+  ::selection {
+    background: var(--color-lilac);
+    color: var(--color-ink);
+  }
 }
 
 /* Marquee — CSS keyframes instead of a JS animation loop. */
@@ -75,37 +63,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .orb,
   .marquee-track {
     animation: none;
   }
-}
-
-@keyframes gradient-shift {
-  0%,
-  100% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-}
-
-@keyframes shimmer {
-  0% {
-    background-position: -200% center;
-  }
-  100% {
-    background-position: 200% center;
-  }
-}
-
-.animate-gradient-text {
-  background-size: 200% auto;
-  animation: gradient-shift 6s ease infinite;
-}
-
-.animate-shimmer {
-  background-size: 200% auto;
-  animation: shimmer 3s linear infinite;
 }
